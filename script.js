@@ -4,28 +4,31 @@
    → كشف الهيرو (فيديو البجع على البحيرة)
    ============================================================ */
 const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && window.__INVITE__.config) || {
-  groom: "محمد", bride: "زينب",
-  date: "2026-11-20T19:00:00",
-  dateText: "يوم الجمعة، ٢٠ تشرين الثاني ٢٠٢٦",
+  groom: "محمد", bride: "قمر",
+  date: "2026-12-26T19:00:00+03:00",
+  dateText: "يوم السبت 26.12.2026",
   timeText: "الساعة السابعة مساءً",
   heroSub: "يتشرّفان بدعوتكم لمشاركتهما فرحة العمر",
   verse: "اللّهُمَّ بارِكْ لهُما وبارِكْ عليهِما واجمَعْ بينهُما في خير",
   invitationText: "بقلوبٍ مفعمةٍ بالفرح والسرور، نتشرّف بدعوتكم لمشاركتنا أجمل لحظات حياتنا في حفل زفافنا. حضوركم شرفٌ لنا وبهجةٌ تكتمل بها فرحتنا.",
-  groomParents: "نجل السيّد كريم عبد الله و السيّدة هدى",
-  brideParents: "كريمة السيّد سامي حسن و السيّدة رنا",
-  venueName: "قاعة بابل الكبرى", venueAddr: "بغداد — المنصور",
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=Baghdad",
+  groomParents: "نجل السيد فراس حسناتو والسيدة عتاب",
+  brideParents: "كريمة السيد اسماعيل طاهر والسيدة أمينة",
+  venueName: "قاعة ايفانكا", venueAddr: "الفرقان — نادي الضباط",
+  mapUrl: "https://maps.app.goo.gl/HXdA9X1LDY2siH419?g_st=iw",
   program: [
     { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
-    { time: "٧:٣٠ مساءً", title: "عقد القران" },
-    { time: "٩:٠٠ مساءً", title: "العشاء" },
-    { time: "١٠:٠٠ مساءً", title: "السهرة" },
+    { time: "٨:٠٠ مساءً", title: "بدء الزفاف" },
+    { time: "١٢:٠٠ ليلاً", title: "انتهاء الزفاف" },
   ],
-  notes: ["يُرجى الحضور قبل الموعد بنصف ساعة", "الدعوة تشمل حاملها والعائلة الكريمة"],
+  notes: [
+    "يرجى الحضور بالموعد المحدد للحفل",
+    "يمنع التصوير منعاً باتاً",
+    "يمنع حضور الاطفال اتباعاً لتعليمات قاعة الحفل (باستثناء الأطفال الرضع)",
+  ],
   closingNote: "حضوركم يزيّن فرحتنا",
-  hashtag: "#محمد_وزينب",
-  contactLabel: "للتواصل والتأكيد", contactName: "أبو محمد", contactPhone: "+9647700000000",
-  closingFamilies: "عائلة عبد الله  &  عائلة حسن",
+  hashtag: "#محمد_وقمر",
+  contactLabel: "", contactName: "", contactPhone: "",
+  closingFamilies: "عائلة حسناتو & عائلة طاهر",
   images: {},
 };
 
@@ -52,7 +55,7 @@ function fillContent() {
   const names = c.groom && c.bride ? `${c.groom} & ${c.bride}` : "";
   setText("coverNames", names);
   setText("heroGroom", c.groom); setText("heroBride", c.bride);
-  setText("heroInvite", c.heroSub); setText("heroDate", c.dateText);
+  setText("heroInvite", c.heroSub); setText("heroDate", c.dateText); setText("heroTime", c.timeText);
   setText("verseText", c.verse); setText("invitationText", c.invitationText);
   setText("groomParents", c.groomParents); setText("brideParents", c.brideParents);
   setText("venueName", c.venueName); setText("venueAddr", c.venueAddr);

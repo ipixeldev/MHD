@@ -123,6 +123,7 @@ a{color:inherit;text-decoration:none}
   text-shadow:0 2px 22px rgba(253,248,239,.7)}
 .couple__amp{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:.42em;margin:4px 0}
 .stage__date{font-family:var(--kufi);font-size:clamp(1rem,3.4vw,1.2rem);color:var(--rose);margin-top:18px;text-shadow:0 1px 12px rgba(253,248,239,.7)}
+.stage__time{font-family:var(--kufi);font-size:clamp(.95rem,3vw,1.1rem);color:var(--rose);margin-top:6px;text-shadow:0 1px 12px rgba(253,248,239,.7)}
 .stage__sub{font-family:var(--amiri);font-style:italic;font-size:clamp(1.05rem,3.2vw,1.35rem);color:var(--rose);margin-top:8px;text-shadow:0 1px 12px rgba(253,248,239,.7)}
 .scroll-cue{display:inline-block;margin-top:32px;font-family:var(--kufi);font-size:.88rem;color:var(--gold-deep);text-shadow:0 1px 8px rgba(92,53,64,.45)}
 .scroll-cue b{display:block;margin-top:6px;font-size:1.25rem;animation:bob 1.8s ease-in-out infinite}
@@ -221,5 +222,6 @@ a{color:inherit;text-decoration:none}
 .stage__inner .sreveal.is-in:nth-child(4){transition-delay:.34s}
 .stage__inner .sreveal.is-in:nth-child(5){transition-delay:.46s}
 .stage__inner .sreveal.is-in:nth-child(6){transition-delay:.58s}
+.stage__inner .sreveal.is-in:nth-child(7){transition-delay:.68s}
 
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.3s!important}}
