@@ -218,11 +218,11 @@ function setupCountdown() {
   const fallbackSpan = 30 * 86400000;
   const start = !isNaN(startRaw) && startRaw < target ? startRaw : target - fallbackSpan;
   const span = Math.max(1, target - start);
-  const cd = document.getElementById("countdown"), arrived = document.getElementById("cdArrived"), cig = document.getElementById("cigCountdown");
+  const cd = document.getElementById("countdown"), arrived = document.getElementById("cdArrived"), car = document.getElementById("carCountdown");
   const els = { d: document.getElementById("cdDays"), h: document.getElementById("cdHours"), m: document.getElementById("cdMins"), s: document.getElementById("cdSecs") };
   function tick() { const now = Date.now(), diff = target - now;
-    if (diff <= 0) { if (cd) cd.style.display = "none"; if (cig) cig.style.display = "none"; if (arrived) arrived.hidden = false; clearInterval(t); return; }
-    if (cig) { const burn = Math.min(0.96, Math.max(0.06, (now - start) / span)); cig.style.setProperty("--burn", burn.toFixed(4)); }
+    if (diff <= 0) { if (cd) cd.style.display = "none"; if (car) car.style.display = "none"; if (arrived) arrived.hidden = false; clearInterval(t); return; }
+    if (car) { const progress = Math.min(0.96, Math.max(0.08, (now - start) / span)); car.style.setProperty("--progress", progress.toFixed(4)); }
     els.d.textContent = pad(Math.floor(diff / 86400000)); els.h.textContent = pad(Math.floor((diff % 86400000) / 3600000));
     els.m.textContent = pad(Math.floor((diff % 3600000) / 60000)); els.s.textContent = pad(Math.floor((diff % 60000) / 1000)); }
   const t = setInterval(tick, 1000); tick();
