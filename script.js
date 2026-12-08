@@ -33,6 +33,8 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
   gallery: [
     { src: "memory-1.jpg", alt: "ذكرى ١" },
     { src: "memory-2.jpg", alt: "ذكرى ٢" },
+    { src: "memory-3.jpg", alt: "ذكرى ٣" },
+    { src: "memory-4.jpg", alt: "ذكرى ٤" },
   ],
   images: {},
 };
