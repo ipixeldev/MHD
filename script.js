@@ -31,10 +31,8 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
   contactLabel: "", contactName: "", contactPhone: "",
   closingFamilies: "عائلة حسناتو & عائلة طاهر",
   gallery: [
-    { src: "", alt: "ذكرى ١" },
-    { src: "", alt: "ذكرى ٢" },
-    { src: "", alt: "ذكرى ٣" },
-    { src: "", alt: "ذكرى ٤" },
+    { src: "memory-1.jpg", alt: "ذكرى ١" },
+    { src: "memory-2.jpg", alt: "ذكرى ٢" },
   ],
   images: {},
 };
