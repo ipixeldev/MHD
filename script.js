@@ -5,6 +5,7 @@
    ============================================================ */
 const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && window.__INVITE__.config) || {
   groom: "محمد", bride: "قمر",
+  startDate: "2026-12-01T00:00:00+03:00",
   date: "2026-12-26T19:00:00+03:00",
   dateText: "يوم السبت 26.12.2026",
   timeText: "الساعة السابعة مساءً",
@@ -29,6 +30,12 @@ const WEDDING_CONFIG = (typeof window !== "undefined" && window.__INVITE__ && wi
   hashtag: "#محمد_وقمر",
   contactLabel: "", contactName: "", contactPhone: "",
   closingFamilies: "عائلة حسناتو & عائلة طاهر",
+  gallery: [
+    { src: "", alt: "ذكرى ١" },
+    { src: "", alt: "ذكرى ٢" },
+    { src: "", alt: "ذكرى ٣" },
+    { src: "", alt: "ذكرى ٤" },
+  ],
   images: {},
 };
 
@@ -62,7 +69,7 @@ function fillContent() {
   setText("closingNote", c.closingNote); setText("closingFamilies", c.closingFamilies); setText("closingHashtag", c.hashtag);
   const mapBtn = document.getElementById("mapBtn");
   if (mapBtn && c.mapUrl) mapBtn.href = c.mapUrl; else if (mapBtn) mapBtn.style.display = "none";
-  buildTimeline(c.program); buildNotes(c.notes); buildContact(c);
+  buildTimeline(c.program); buildNotes(c.notes); buildMemories(c.gallery); buildContact(c);
   if (c.groom && c.bride) document.title = `دعوة زفاف ${c.groom} & ${c.bride}`;
 }
 /* وردة الجدول الزمني — SVG ثابتة (لا بيانات مستخدم) */
@@ -140,6 +147,56 @@ function buildNotes(items) {
     li.innerHTML = `<span class="notes__mark" aria-hidden="true">&#10086;</span><span></span>`;
     li.querySelector("span:last-child").textContent = txt; ul.appendChild(li); });
 }
+function makeMemoryPlaceholder(label) {
+  const wrap = document.createElement("div");
+  wrap.className = "mem-placeholder";
+  wrap.innerHTML = `<svg class="mem-placeholder__icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="13" width="34" height="25" rx="4"/><path d="M16 13l2.5-4h11L32 13"/><circle cx="24" cy="25.5" r="6"/><circle cx="34.5" cy="18.5" r="1" fill="currentColor" stroke="none"/></svg>`;
+  const txt = document.createElement("span");
+  txt.className = "mem-placeholder__label";
+  txt.textContent = label;
+  wrap.appendChild(txt);
+  return wrap;
+}
+function buildMemories(items) {
+  const grid = document.getElementById("memoriesGrid");
+  const sec = document.getElementById("memoriesSection");
+  if (!grid) return;
+  const list = Array.isArray(items) && items.length ? items : [
+    { src: "", alt: "ذكرى ١" },
+    { src: "", alt: "ذكرى ٢" },
+    { src: "", alt: "ذكرى ٣" },
+    { src: "", alt: "ذكرى ٤" },
+  ];
+  if (items && Array.isArray(items) && items.length === 0) {
+    if (sec) sec.style.display = "none";
+    return;
+  }
+  grid.className = "mem-grid " + (list.length <= 4 ? "n" + list.length : "many");
+  grid.innerHTML = "";
+  list.forEach((entry, idx) => {
+    const item = typeof entry === "string" ? { src: entry, alt: `ذكرى ${toArabicDigits(idx + 1)}` } : (entry || {});
+    const label = item.alt || `ذكرى ${toArabicDigits(idx + 1)}`;
+    const fig = document.createElement("figure");
+    fig.className = "mem-cell";
+    if (item.src) {
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = label;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", () => {
+        fig.classList.add("mem-cell--placeholder");
+        fig.innerHTML = "";
+        fig.appendChild(makeMemoryPlaceholder(label));
+      }, { once: true });
+      fig.appendChild(img);
+    } else {
+      fig.classList.add("mem-cell--placeholder");
+      fig.appendChild(makeMemoryPlaceholder(label));
+    }
+    grid.appendChild(fig);
+  });
+}
 function buildContact(c) {
   const link = document.getElementById("contactLink"); const label = document.querySelector(".contact__label");
   if (label && c.contactLabel) label.textContent = c.contactLabel; if (!link) return;
@@ -157,10 +214,15 @@ function loadImages() {
 /* عدّاد */
 function setupCountdown() {
   const target = new Date(WEDDING_CONFIG.date).getTime(); if (isNaN(target)) return;
-  const cd = document.getElementById("countdown"), arrived = document.getElementById("cdArrived");
+  const startRaw = WEDDING_CONFIG.startDate ? new Date(WEDDING_CONFIG.startDate).getTime() : NaN;
+  const fallbackSpan = 30 * 86400000;
+  const start = !isNaN(startRaw) && startRaw < target ? startRaw : target - fallbackSpan;
+  const span = Math.max(1, target - start);
+  const cd = document.getElementById("countdown"), arrived = document.getElementById("cdArrived"), cig = document.getElementById("cigCountdown");
   const els = { d: document.getElementById("cdDays"), h: document.getElementById("cdHours"), m: document.getElementById("cdMins"), s: document.getElementById("cdSecs") };
-  function tick() { const diff = target - Date.now();
-    if (diff <= 0) { if (cd) cd.style.display = "none"; if (arrived) arrived.hidden = false; clearInterval(t); return; }
+  function tick() { const now = Date.now(), diff = target - now;
+    if (diff <= 0) { if (cd) cd.style.display = "none"; if (cig) cig.style.display = "none"; if (arrived) arrived.hidden = false; clearInterval(t); return; }
+    if (cig) { const burn = Math.min(0.96, Math.max(0.06, (now - start) / span)); cig.style.setProperty("--burn", burn.toFixed(4)); }
     els.d.textContent = pad(Math.floor(diff / 86400000)); els.h.textContent = pad(Math.floor((diff % 86400000) / 3600000));
     els.m.textContent = pad(Math.floor((diff % 3600000) / 60000)); els.s.textContent = pad(Math.floor((diff % 60000) / 1000)); }
   const t = setInterval(tick, 1000); tick();

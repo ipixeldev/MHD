@@ -99,6 +99,25 @@
           <div class="cd__u"><span class="cd__n" id="cdMins">٠٠</span><span class="cd__l">دقيقة</span></div>
           <div class="cd__u"><span class="cd__n" id="cdSecs">٠٠</span><span class="cd__l">ثانية</span></div>
         </div>
+        <div class="cig-wrap" id="cigCountdown" dir="ltr" aria-hidden="true" style="--burn: 0.25;">
+          <div class="cig">
+            <span class="cig__filter"></span>
+            <span class="cig__band"></span>
+            <div class="cig__track">
+              <span class="cig__tray"></span>
+              <span class="cig__paper"></span>
+              <span class="cig__ember">
+                <span class="cig__smoke" aria-hidden="true">
+                  <span class="cig__wisp"></span>
+                  <span class="cig__wisp"></span>
+                  <span class="cig__wisp"></span>
+                  <span class="cig__wisp"></span>
+                </span>
+              </span>
+              <span class="cig__ash"></span>
+            </div>
+          </div>
+        </div>
         <p class="count__arrived" id="cdArrived" hidden>حلّ يوم فرحتنا ♡</p>
       </section>
 
@@ -122,6 +141,13 @@
         <ul class="notes__list" id="notesList"></ul>
       </section>
 
+      <div class="divider creveal" aria-hidden="true"><span></span>❦<span></span></div>
+
+      <section class="sec memories creveal" id="memoriesSection">
+        <h2 class="sec__title">بعض ذكرياتنا</h2>
+        <div class="mem-grid n4" id="memoriesGrid"></div>
+      </section>
+
       <div class="divider creveal" aria-hidden="true"><span></span>✦<span></span></div>
 
       <footer class="sec closing creveal">
@@ -142,6 +168,7 @@
   <script>
     window.__INVITE__ = { config: {
       groom: "محمد", bride: "قمر",
+      startDate: "2026-12-01T00:00:00+03:00",
       date: "2026-12-26T19:00:00+03:00",
       dateText: "يوم السبت 26.12.2026",
       timeText: "الساعة السابعة مساءً",
@@ -164,7 +191,14 @@
       ],
       closingNote: "حضوركم يزيّن فرحتنا", hashtag: "#محمد_وقمر",
       contactLabel: "", contactName: "", contactPhone: "",
-      closingFamilies: "عائلة حسناتو & عائلة طاهر", images: {}
+      closingFamilies: "عائلة حسناتو & عائلة طاهر",
+      gallery: [
+        { src: "", alt: "ذكرى ١" },
+        { src: "", alt: "ذكرى ٢" },
+        { src: "", alt: "ذكرى ٣" },
+        { src: "", alt: "ذكرى ٤" }
+      ],
+      images: {}
     }};
   </script>
   <script src="script.js" defer></script>
