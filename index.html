@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f7efe3">
+  <meta name="description" content="دعوة زفاف محمد وزينب — يوم الجمعة، ٢٠ تشرين الثاني ٢٠٢٦">
+  <meta property="og:title" content="دعوة زفاف محمد وزينب">
+  <meta property="og:description" content="يوم الجمعة، ٢٠ تشرين الثاني ٢٠٢٦ — قاعة بابل الكبرى">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="hero-poster.jpg">
+  <title>دعوة زفاف محمد &amp; زينب</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Aref+Ruqaa:wght@400;700&amp;family=Cormorant+Garamond:ital,wght@1,500&amp;family=Reem+Kufi:wght@400;600&amp;family=Tajawal:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="envelope-poster.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="hero-poster.jpg">
+  <link rel="preload" as="video" href="envelope.mp4" type="video/mp4">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+  <div class="cover" id="cover">
+    <div class="cover__hero" aria-hidden="true"></div>
+
+    <video class="cover__vid" id="envVid" poster="envelope-poster.jpg" muted playsinline webkit-playsinline preload="auto" aria-hidden="true">
+      <source src="envelope.mp4" type="video/mp4">
+    </video>
+
+    <div class="fx" id="coverFx" aria-hidden="true"></div>
+
+    <div class="cover__ui">
+      <p class="cover__names" id="coverNames">محمد &amp; زينب</p>
+      <button class="cover__btn" id="openBtn" type="button" aria-label="فتح دعوة الزفاف">
+        <span class="cover__btn-ring" aria-hidden="true"></span>
+        اضغط لفتح الدعوة
+      </button>
+    </div>
+  </div>
+
+  <main class="invite" id="invite" aria-hidden="true">
+    <div class="fx" id="petals" aria-hidden="true"></div>
+    <div class="fx" id="sparkles" aria-hidden="true"></div>
+
+    <section class="stage" id="stage" aria-label="دعوة زفاف محمد وزينب">
+      <video class="stage__vid" id="heroVid" poster="hero-poster.jpg" muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true">
+        <source src="hero.mp4" type="video/mp4">
+      </video>
+      <div class="stage__veil" aria-hidden="true"></div>
+      <div class="stage__inner">
+        <p class="stage__kicker sreveal">دعوة زفاف</p>
+        <span class="stage__orn sreveal" aria-hidden="true">❦</span>
+        <h1 class="couple sreveal">
+          <span id="heroGroom">محمد</span>
+          <span class="couple__amp">&amp;</span>
+          <span id="heroBride">زينب</span>
+        </h1>
+        <p class="stage__date sreveal" id="heroDate">يوم الجمعة، ٢٠ تشرين الثاني ٢٠٢٦</p>
+        <p class="stage__sub sreveal" id="heroInvite">يتشرّفان بدعوتكم لمشاركتهما فرحة العمر</p>
+        <a class="scroll-cue sreveal" href="#details">مرّر للأسفل <b aria-hidden="true">↓</b></a>
+      </div>
+    </section>
+
+    <article class="card" id="details">
+      <div class="card__glow" aria-hidden="true"></div>
+
+      <section class="sec creveal">
+        <p class="bismillah">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</p>
+        <span class="flourish" aria-hidden="true">❦</span>
+        <p class="verse__text" id="verseText">اللّهُمَّ بارِكْ لهُما وبارِكْ عليهِما واجمَعْ بينهُما في خير</p>
+      </section>
+
+      <div class="divider creveal" aria-hidden="true"><span></span>❦<span></span></div>
+
+      <section class="sec creveal">
+        <h2 class="sec__title">دعوة من القلب</h2>
+        <p class="invitation__text" id="invitationText">بقلوبٍ مفعمةٍ بالفرح والسرور، نتشرّف بدعوتكم لمشاركتنا أجمل لحظات حياتنا في حفل زفافنا. حضوركم شرفٌ لنا وبهجةٌ تكتمل بها فرحتنا.</p>
+      </section>
+
+      <section class="sec families creveal">
+        <div class="family">
+          <span class="family__label">والدا العريس</span>
+          <p class="family__names" id="groomParents">نجل السيّد كريم عبد الله والسيّدة هدى</p>
+        </div>
+        <div class="family">
+          <span class="family__label">والدا العروس</span>
+          <p class="family__names" id="brideParents">كريمة السيّد سامي حسن والسيّدة رنا</p>
+        </div>
+      </section>
+
+      <div class="divider creveal" aria-hidden="true"><span></span>✦<span></span></div>
+
+      <section class="sec creveal">
+        <h2 class="sec__title">موعدنا بعد</h2>
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div class="cd__u"><span class="cd__n" id="cdDays">٠٠</span><span class="cd__l">يوم</span></div>
+          <div class="cd__u"><span class="cd__n" id="cdHours">٠٠</span><span class="cd__l">ساعة</span></div>
+          <div class="cd__u"><span class="cd__n" id="cdMins">٠٠</span><span class="cd__l">دقيقة</span></div>
+          <div class="cd__u"><span class="cd__n" id="cdSecs">٠٠</span><span class="cd__l">ثانية</span></div>
+        </div>
+        <p class="count__arrived" id="cdArrived" hidden>حلّ يوم فرحتنا ♡</p>
+      </section>
+
+      <section class="sec program creveal">
+        <h2 class="sec__title">برنامج الحفل</h2>
+        <div class="sched" id="timeline"></div>
+      </section>
+
+      <div class="divider creveal" aria-hidden="true"><span></span>❦<span></span></div>
+
+      <section class="sec venue creveal">
+        <h2 class="sec__title">مكان الحفل</h2>
+        <div class="venue__photo" id="venuePhoto" role="img" aria-label="صورة مكان الحفل"></div>
+        <p class="venue__name" id="venueName">قاعة بابل الكبرى</p>
+        <p class="venue__addr" id="venueAddr">بغداد — المنصور</p>
+        <a class="venue__map" id="mapBtn" href="https://www.google.com/maps/search/?api=1&amp;query=Baghdad" target="_blank" rel="noopener">عرض الموقع على الخريطة</a>
+      </section>
+
+      <section class="sec notes creveal">
+        <h2 class="sec__title">تنويهات</h2>
+        <ul class="notes__list" id="notesList"></ul>
+      </section>
+
+      <section class="sec contact creveal" id="contactBox">
+        <span class="contact__label">للتواصل والتأكيد</span>
+        <a class="contact__link" id="contactLink" href="#">أبو محمد</a>
+      </section>
+
+      <div class="divider creveal" aria-hidden="true"><span></span>✦<span></span></div>
+
+      <footer class="sec closing creveal">
+        <span class="flourish" aria-hidden="true">❦</span>
+        <p class="closing__note" id="closingNote">حضوركم يزيّن فرحتنا</p>
+        <p class="closing__families" id="closingFamilies">عائلة عبد الله &amp; عائلة حسن</p>
+        <p class="closing__hashtag" id="closingHashtag">#محمد_وزينب</p>
+      </footer>
+    </article>
+  </main>
+
+  <div id="musicPlayer" aria-hidden="true"></div>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false">🔇</button>
+
+  <noscript>
+    <style>.cover{display:none}.invite{opacity:1}.creveal,.sreveal{opacity:1;transform:none;filter:none}body.locked{overflow:auto;height:auto}</style>
+  </noscript>
+  <script>
+    window.__INVITE__ = { config: {
+      groom: "محمد", bride: "زينب",
+      date: "2026-11-20T19:00:00",
+      dateText: "يوم الجمعة، ٢٠ تشرين الثاني ٢٠٢٦",
+      timeText: "الساعة السابعة مساءً",
+      heroSub: "يتشرّفان بدعوتكم لمشاركتهما فرحة العمر",
+      verse: "اللّهُمَّ بارِكْ لهُما وبارِكْ عليهِما واجمَعْ بينهُما في خير",
+      invitationText: "بقلوبٍ مفعمةٍ بالفرح والسرور، نتشرّف بدعوتكم لمشاركتنا أجمل لحظات حياتنا في حفل زفافنا. حضوركم شرفٌ لنا وبهجةٌ تكتمل بها فرحتنا.",
+      groomParents: "نجل السيّد كريم عبد الله و السيّدة هدى",
+      brideParents: "كريمة السيّد سامي حسن و السيّدة رنا",
+      venueName: "قاعة بابل الكبرى", venueAddr: "بغداد — المنصور",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Babylon+Hotel+Baghdad",
+      program: [
+        { time: "٧:٠٠ مساءً", title: "استقبال الضيوف" },
+        { time: "٧:٣٠ مساءً", title: "عقد القران" },
+        { time: "٨:٣٠ مساءً", title: "الكوكتيل" },
+        { time: "٩:٣٠ مساءً", title: "العشاء" },
+        { time: "١٠:٣٠ مساءً", title: "الرقص والسهرة" }
+      ],
+      notes: ["يُرجى الحضور قبل الموعد بنصف ساعة", "نتشرّف بحضوركم بأبهى حلّة", "الدعوة تشمل حاملها والعائلة الكريمة"],
+      closingNote: "حضوركم يزيّن فرحتنا", hashtag: "#محمد_وزينب",
+      contactLabel: "للاستفسار والتأكيد", contactName: "أبو محمد", contactPhone: "+9647700000000",
+      closingFamilies: "عائلة عبد الله & عائلة حسن", images: {}
+    }};
+  </script>
+  <script src="script.js" defer></script>
+  <script src="music.js" defer></script>
+</body>
+</html>
